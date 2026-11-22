@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SWOP — Crypto Exchange | Denis Morozov</title>
+  <meta name="description" content="UX/UI case study: проектирование криптовалютного обменного сервиса SWOP, оптимизация пользовательского сценария и создание дизайн-системы.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="luxury-backdrop" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+  </div>
+  <div class="silk-grain" aria-hidden="true"></div>
+
+  <div class="nav-wrapper">
+    <header class="nav">
+      <a class="logo" href="index.html"><span class="logo-emblem">M</span><span>DENIS<span class="dot">.</span></span></a>
+      <a class="btn" href="index.html#work">← Все проекты</a>
+    </header>
+  </div>
+
+  <main>
+    <section class="wrap case-hero reveal">
+      <div class="eyebrow">CASE STUDY / 01 — FINTECH</div>
+      <h1>SWOP<span>.</span><br>Exchange<br>experience.</h1>
+      <p class="case-lead">Как сделать обмен криптовалюты понятнее, сократить пользовательский путь и создать масштабируемую систему интерфейсных компонентов.</p>
+      <div class="meta-glass">
+        <div><small>КОМПАНИЯ</small><b>MetaLamp</b></div>
+        <div><small>ПРОДУКТ</small><b>Криптовалютный обменный сервис</b></div>
+        <div><small>РОЛЬ</small><b>UX/UI Designer</b></div>
+        <div><small>ПЕРИОД</small><b>Март 2025 — настоящее время</b></div>
+      </div>
+    </section>
+
+    <section class="wrap reveal" style="margin-bottom:40px;">
+      <div class="swop-preview" style="border-radius:32px;box-shadow:var(--glass-shadow);">
+        <div class="swop-top">
+          <b>THE PRODUCT</b>
+          <span>ENCRYPTED EXCHANGE FLOW</span>
+        </div>
+        <div class="swop-content">
+          <div>
+            <div class="swop-heading">Exchange<br>with clarity.</div>
+            <p style="color:rgba(244,245,239,0.75);max-width:400px;margin-top:16px;font-size:14.5px;">Интерфейс обмена должен не просто показывать курсы. Он должен помогать пользователю понимать каждый этап операции и уверенно проходить сценарий даже при возникновении ошибки.</p>
+          </div>
+          <div class="swop-widget">
+            <div class="swop-widget-head"><b>Новый обмен</b><span style="color:#c2f477;">● Защищено</span></div>
+            <div class="swop-currency">Вы отправляете <b>1.00 BTC</b></div>
+            <div class="swop-arrow">↓</div>
+            <div class="swop-currency">Вы получаете <b>84 250 USDT</b></div>
+            <div class="swop-button">Продолжить обмен ↗</div>
+          </div>
+        </div>
+        <div class="swop-bottom">ATOMIC DESIGN SYSTEM · 21 COMPONENT GROUP · 8 FLOWS</div>
+      </div>
+    </section>
+
+    <section class="wrap section reveal">
+      <div class="section-head">
+        <div><div class="eyebrow">01 / CONTEXT</div><h2>Контекст и задача</h2></div>
+        <p>SWOP — сервис обмена криптовалюты, где пользователь проходит последовательность взаимосвязанных этапов: выбирает направление обмена, вводит данные, подтверждает операцию и отслеживает её выполнение.</p>
+      </div>
+      <div class="grid-2">
+        <div class="glass-panel"><h3>Пользовательская задача</h3><p>Быстро понять условия обмена, корректно заполнить необходимые данные и завершить операцию без лишней неопределённости.</p></div>
+        <div class="glass-panel"><h3>Дизайнерская задача</h3><p>Упростить ключевой сценарий, продумать проблемные состояния и сформировать единую компонентную основу для разных частей продукта.</p></div>
+      </div>
+    </section>
+
+    <section class="wrap section reveal">
+      <div class="section-head">
+        <div><div class="eyebrow">02 / CHALLENGE</div><h2>Что требовало внимания</h2></div>
+        <p>Вместо того чтобы рассматривать обмен как набор отдельных экранов, я сфокусировался на целостном пользовательском сценарии и переходах между его состояниями.</p>
+      </div>
+      <div class="grid-2">
+        <div class="glass-panel"><h3>Сложность последовательности</h3><p>Пользователь должен понимать, где находится, какие данные уже указал и что потребуется сделать дальше.</p></div>
+        <div class="glass-panel"><h3>Цена ошибки</h3><p>Для финансового сценария особенно важно предусмотреть восстановление после сбоя и не заставлять человека повторно вводить уже заполненные данные.</p></div>
+        <div class="glass-panel"><h3>Согласованность UI</h3><p>Разные продуктовые сценарии должны использовать общие правила оформления, состояния компонентов и визуальную иерархию.</p></div>
+        <div class="glass-panel"><h3>Доверие к операции</h3><p>Подтверждение оплаты, верификация карты и связь с поддержкой должны быть встроены в понятную логику взаимодействия.</p></div>
+      </div>
+    </section>
+
+    <section class="wrap section reveal">
+      <div class="section-head">
+        <div><div class="eyebrow">03 / PROCESS</div><h2>От сценария к решению</h2></div>
+        <p>Одним из ключевых изменений стало сокращение сценария обмена с семи до четырёх шагов при сохранении всех необходимых проверок.</p>
+      </div>
+      <div class="grid-4">
+        <div class="glass-panel"><div class="eyebrow">01</div><p>Разбор сценариев и структуры обмена</p></div>
+        <div class="glass-panel"><div class="eyebrow">02</div><p>Проработка последовательности действий и состояний</p></div>
+        <div class="glass-panel"><div class="eyebrow">03</div><p>Прототипирование и проверка пользовательских решений</p></div>
+        <div class="glass-panel"><div class="eyebrow">04</div><p>Формирование компонентов и подготовка интерфейсов</p></div>
+      </div>
+    </section>
+
+    <section class="wrap section reveal">
+      <div class="section-head">
+        <div><div class="eyebrow">04 / RESEARCH</div><h2>Проверка через пользователей</h2></div>
+        <p>Вместе с UX-исследователем участвовал в юзабилити-тестировании с семью участниками.</p>
+      </div>
+      <div class="grid-2">
+        <div class="glass-panel"><h3>Подготовка</h3><p>Участвовал в формировании вопросов и подготовке сценариев для пользовательских сессий.</p></div>
+        <div class="glass-panel"><h3>Наблюдение</h3><p>Принимал участие в сессиях и анализе того, как участники понимают интерфейс и проходят ключевые этапы.</p></div>
+        <div class="glass-panel"><h3>Выводы</h3><p>Наблюдения помогли выявить места, где требовалась более понятная обратная связь и поддержка пользователя.</p></div>
+        <div class="glass-panel"><h3>Изменения</h3><p>На основе наблюдений были доработаны подтверждение оплаты и сценарии восстановления после ошибки.</p></div>
+      </div>
+    </section>
+
+    <section class="wrap section reveal">
+      <div class="section-head">
+        <div><div class="eyebrow">05 / DESIGN SYSTEM</div><h2>Система вместо разрозненных экранов</h2></div>
+        <p>Для поддержки согласованности интерфейсов была разработана библиотека SWOP, охватывающая восемь продуктовых сценариев.</p>
+      </div>
+      <div class="grid-3">
+        <div class="metric-gold"><strong>21</strong><span>группа компонентов в библиотеке SWOP</span></div>
+        <div class="metric-gold"><strong>8</strong><span>продуктовых сценариев, охваченных системой</span></div>
+        <div class="metric-gold"><strong>7 → 4</strong><span>шага в оптимизированном сценарии обмена</span></div>
+      </div>
+      <div class="quote-silk">В финансовых продуктах хороший UX — это не только короткий путь. Это ещё и ощущение контроля над операцией.</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-glass-box" style="padding:36px 44px;">
+        <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:none;">
+          <a href="index.html">← DENIS MOROZOV</a>
+          <a href="case-clinia.html">Следующий кейс: Clinia →</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
