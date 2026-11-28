@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aether Core — Multi-Agent &amp; Hybrid RAG Engine | Denis Morozov</title>
+  <meta name="description" content="Архитектура мультиагентной системы и гибридного RAG-поиска на Python, LangGraph, Qdrant и BGE-Reranker с интерактивной трассировкой.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="luxury-backdrop" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+  <div class="silk-grain" aria-hidden="true"></div>
+
+  <div class="nav-wrapper">
+    <header class="nav">
+      <a class="logo" href="index.html"><span class="logo-emblem">M</span><span>DENIS<span class="dot">.</span></span></a>
+      <nav class="navlinks">
+        <a href="index.html#work">Все проекты</a>
+        <a href="#simulator">Live-симулятор</a>
+        <a href="#rag-arch">RAG-пайплайн</a>
+        <a href="#code">Python-реализация</a>
+      </nav>
+      <a class="btn" href="index.html#work">← Назад</a>
+    </header>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="wrap case-hero reveal">
+      <div class="eyebrow">AI ENGINEERING CASE / 01 — MULTI-AGENT &amp; RAG ARCHITECTURE</div>
+      <h1>Aether Core<span>.</span><br>Multi-Agent<br><em>Orchestration.</em></h1>
+      <p class="case-lead">
+        Инженерный кейс построения отказоустойчивой мультиагентной системы и гибридного RAG-контура для работы с технической документацией, регламентами и инцидентами инфраструктуры — от проектирования графа состояний на Python до прозрачного UX трассировки.
+      </p>
+      <div class="meta-glass">
+        <div><small>РОЛЬ</small><b>AI Engineer &amp; Product Architect</b></div>
+        <div><small>ЯДРО СТЕКА</small><b>Python 3.12 · LangGraph · FastAPI</b></div>
+        <div><small>ПОИСК И ML</small><b>Qdrant · BM25 · BGE-Reranker-v2</b></div>
+        <div><small>ИНФРАСТРУКТУРА</small><b>Docker · vLLM · Pydantic v2</b></div>
+      </div>
+    </section>
+
+    <!-- Engineering Legend / Context -->
+    <section class="wrap section reveal" style="padding-top:20px;">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">01 / ИНЖЕНЕРНЫЙ БЭКГРАУНД И ЗАДАЧА</div>
+          <h2>Почему одного вызова LLM недостаточно</h2>
+        </div>
+        <p>Опыт системного администрирования показал: в реальной эксплуатации обычные чат-боты с «наивным» векторным поиском ошибаются на артикулах, кодах ошибок и сложных многошаговых регламентах.</p>
+      </div>
+      <div class="grid-3">
+        <div class="glass-panel">
+          <h3>Проблема точных терминов</h3>
+          <p>Плотные эмбеддинги (Dense Vectors) хорошо улавливают общий смысл, но теряют точные коды ошибок (например, <code>ERR_NGINX_502_UPSTREAM</code>) или номера версий. Решение — гибридный поиск (Dense + Sparse BM25) с RRF-слиянием.</p>
+        </div>
+        <div class="glass-panel">
+          <h3>Контроль галлюцинаций</h3>
+          <p>Вместо слепой генерации ответа в архитектуру введён агент-критик (Grounding Guard), который сверяет каждое утверждение с найденными чанками и блокирует ответ, если фактов в базе недостаточно.</p>
+        </div>
+        <div class="glass-panel">
+          <h3>Прозрачный UX «под капотом»</h3>
+          <p>Пользователь не смотрит на бесконечный спиннер. Интерфейс в реальном времени транслирует состояние узлов графа через Server-Sent Events (SSE) и прикрепляет кликабельные ссылки на первоисточники.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Multi-Agent Simulator -->
+    <section class="wrap section reveal" id="simulator">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">02 / ИНТЕРАКТИВНАЯ ДЕМОНСТРАЦИЯ</div>
+          <h2>Симулятор мультиагентного графа</h2>
+        </div>
+        <p>Выберите сценарий запроса и запустите выполнение. Граф демонстрирует маршрутизацию между специализированными агентами, гибридный поиск и проверку цитирования.</p>
+      </div>
+
+      <div class="orchestrator-shell">
+        <div class="orchestrator-header">
+          <div class="scenario-tabs" role="tablist">
+            <button class="scenario-btn active" data-scenario="incident" type="button">Сценарий 1: Разбор инцидента (RAG + Logs)</button>
+            <button class="scenario-btn" data-scenario="spec" type="button">Сценарий 2: Сверка ТЗ и архитектуры</button>
+            <button class="scenario-btn" data-scenario="guard" type="button">Сценарий 3: Защита от галлюцинации</button>
+          </div>
+          <button class="run-sim-btn" id="runSimBtn" type="button">▶ Запустить граф агентов</button>
+        </div>
+
+        <div class="orch-workspace">
+          <!-- Left: Agent Nodes -->
+          <div class="agent-graph-box" id="agentNodes">
+            <div class="agent-node" data-node="router">
+              <div class="agent-node-head">
+                <span class="agent-node-title">01 · Supervisor Router Agent</span>
+                <span class="agent-status">IDLE</span>
+              </div>
+              <p>Классифицирует интент, строит план подзадач и формирует структурированный JSON-вызов инструментов.</p>
+            </div>
+
+            <div class="agent-node" data-node="retriever">
+              <div class="agent-node-head">
+                <span class="agent-node-title">02 · Hybrid RAG &amp; Tool Worker</span>
+                <span class="agent-status">IDLE</span>
+              </div>
+              <p>Параллельный поиск по Qdrant (Dense) + BM25 (Sparse) и переранжирование топ-20 кандидатов через Cross-Encoder.</p>
+            </div>
+
+            <div class="agent-node" data-node="synthesizer">
+              <div class="agent-node-head">
+                <span class="agent-node-title">03 · Technical Synthesizer Agent</span>
+                <span class="agent-status">IDLE</span>
+              </div>
+              <p>Собирает структурированный ответ строго по извлечённым фрагментам с привязкой <code>[doc_id:chunk]</code>.</p>
+            </div>
+
+            <div class="agent-node" data-node="critic">
+              <div class="agent-node-head">
+                <span class="agent-node-title">04 · Critic &amp; Grounding Guard</span>
+                <span class="agent-status">IDLE</span>
+              </div>
+              <p>Проверяет faithfulness (опору на контекст) и валидирует выходную Pydantic-схему перед отправкой в UI.</p>
+            </div>
+          </div>
+
+          <!-- Right: Live Execution Trace -->
+          <div class="trace-terminal">
+            <div>
+              <div class="trace-topbar">
+                <span>TRACE STREAM · LANGGRAPH STATE MACHINE</span>
+                <span id="traceStatus">READY</span>
+              </div>
+              <div class="trace-log" id="traceLog"></div>
+            </div>
+            <div class="trace-footer">
+              <span id="traceMetrics">Latency: — · Grounding Score: —</span>
+              <span>SSE / JSON-SCHEMA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RAG Pipeline Breakdown -->
+    <section class="wrap section reveal" id="rag-arch">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">03 / АРХИТЕКТУРА HYBRID RAG</div>
+          <h2>Четыре этапа подготовки контекста</h2>
+        </div>
+        <p>Качество ответа LLM на 80% определяется качеством извлечённого контекста. В пайплайне используется многоступенчатая фильтрация.</p>
+      </div>
+
+      <div class="rag-pipeline">
+        <div class="rag-step">
+          <div class="rag-step-num">01.</div>
+          <h4>Structure-Aware Chunking</h4>
+          <p>Разбиение Markdown, PDF и технической документации с сохранением иерархии заголовков, таблиц и перекрытием 15%.</p>
+        </div>
+        <div class="rag-step">
+          <div class="rag-step-num">02.</div>
+          <h4>Dense + Sparse Search</h4>
+          <p>Двухвекторный поиск в Qdrant: семантические эмбеддинги <code>bge-m3</code> в связке с лексическим индексом BM25 через Reciprocal Rank Fusion.</p>
+        </div>
+        <div class="rag-step">
+          <div class="rag-step-num">03.</div>
+          <h4>Cross-Encoder Reranking</h4>
+          <p>Топ-25 кандидатов переоцениваются моделью <code>BAAI/bge-reranker-v2-m3</code>, отсекая семантический шум до передачи в LLM.</p>
+        </div>
+        <div class="rag-step">
+          <div class="rag-step-num">04.</div>
+          <h4>Citation &amp; Fallback Policy</h4>
+          <p>Если максимальный score реранкера ниже порога 0.42, система честно сообщает об отсутствии данных в базе вместо выдумывания ответа.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Python Implementation Snippet -->
+    <section class="wrap section reveal" id="code">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">04 / РЕАЛИЗАЦИЯ НА PYTHON</div>
+          <h2>Граф состояний с циклом самопроверки</h2>
+        </div>
+        <p>Фрагмент реальной оркестрации на <code>LangGraph</code> и <code>Pydantic</code>: узел критика возвращает граф на повторный поиск, если ответ не подтверждён источниками.</p>
+      </div>
+
+      <div class="code-glass">
+<pre><code><span class="kw">from</span> typing <span class="kw">import</span> TypedDict, List, Literal
+<span class="kw">from</span> pydantic <span class="kw">import</span> BaseModel, Field
+<span class="kw">from</span> langgraph.graph <span class="kw">import</span> StateGraph, END
+
+<span class="kw">class</span> GroundingVerdict(BaseModel):
+    is_grounded: bool = Field(description=<span class="str">"Все ли факты подтверждены чанками контекста"</span>)
+    confidence: float = Field(ge=0.0, le=1.0)
+    missing_info: str | None = <span class="kw">None</span>
+
+<span class="kw">class</span> AgentState(TypedDict):
+    query: str
+    rewritten_queries: List[str]
+    retrieved_chunks: List[dict]
+    draft_answer: str
+    verdict: GroundingVerdict | None
+    attempt: int
+
+<span class="kw">def</span> route_after_critic(state: AgentState) -> Literal[<span class="str">"retrieve"</span>, <span class="str">"finalize"</span>]:
+    <span class="cm"># Если критик нашёл неподтверждённые факты и лимит попыток не исчерпан — уточняем поиск</span>
+    <span class="kw">if</span> state[<span class="str">"verdict"</span>] <span class="kw">and not</span> state[<span class="str">"verdict"</span>].is_grounded <span class="kw">and</span> state[<span class="str">"attempt"</span>] &lt; 2:
+        <span class="kw">return</span> <span class="str">"retrieve"</span>
+    <span class="kw">return</span> <span class="str">"finalize"</span>
+
+workflow = StateGraph(AgentState)
+workflow.add_node(<span class="str">"planner"</span>, decompose_query_node)
+workflow.add_node(<span class="str">"retrieve"</span>, hybrid_qdrant_rerank_node)
+workflow.add_node(<span class="str">"synthesize"</span>, grounded_synthesis_node)
+workflow.add_node(<span class="str">"critic"</span>, verify_citations_node)
+
+workflow.set_entry_point(<span class="str">"planner"</span>)
+workflow.add_edge(<span class="str">"planner"</span>, <span class="str">"retrieve"</span>)
+workflow.add_edge(<span class="str">"retrieve"</span>, <span class="str">"synthesize"</span>)
+workflow.add_edge(<span class="str">"synthesize"</span>, <span class="str">"critic"</span>)
+workflow.add_conditional_edges(<span class="str">"critic"</span>, route_after_critic, {
+    <span class="str">"retrieve"</span>: <span class="str">"retrieve"</span>,
+    <span class="str">"finalize"</span>: END,
+})
+agent_app = workflow.compile()</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-glass-box reveal">
+        <div class="footer-top">
+          <div>
+            <div class="eyebrow">Следующий шаг</div>
+            <h2>Обсудим внедрение AI<br>или архитектуру продукта.</h2>
+            <p>Открыт к предложениям на позиции AI / LLM Engineer и Product Engineer.</p>
+          </div>
+          <div>
+            <a class="btn dark" href="mailto:mazzask@proton.me">Связаться ↗</a>
+            <p style="margin-top:16px;font-size:13.5px;color:var(--ink-secondary);">Telegram: @wewassup</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-year></span> Морозов Д.А · AI Engineering &amp; Product Design</span>
+          <a href="index.html#work">← Вернуться ко всем проектам</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const SCENARIOS = {
+        incident: {
+          metrics: 'Latency: 1.42s · Grounding Score: 0.98 · Chunks: 4/20',
+          steps: [
+            { node: 'router', ts: '00:00.08', agent: '[SUPERVISOR]', text: 'Запрос: «Почему падает upstream в кластере prod-eu после деплоя v2.14?» → Выбраны инструменты: HybridRAG + RunbookSearch.' },
+            { node: 'retriever', ts: '00:00.46', agent: '[HYBRID-RAG]', text: 'Qdrant Dense + BM25 нашли 20 фрагментов. BGE-Reranker-v2 поднял в Top-3 регламент «Nginx Keepalive & TLS Handshake Timeout» (score: 0.94).' },
+            { node: 'synthesizer', ts: '00:01.12', agent: '[SYNTHESIZER]', text: 'Сформирован пошаговый чек-лист диагностики с точными директивами proxy_ssl_server_name и ссылками [runbook_net.md#L48].' },
+            { node: 'critic', ts: '00:01.42', agent: '[CRITIC-GUARD]', text: 'Проверка завершена: 100% команд и параметров подтверждены документацией. Ответ передан в интерфейс.' }
+          ]
+        },
+        spec: {
+          metrics: 'Latency: 1.85s · Grounding Score: 0.96 · Chunks: 6/25',
+          steps: [
+            { node: 'router', ts: '00:00.11', agent: '[SUPERVISOR]', text: 'Запрос: «Сверь требования API-шлюза с политикой безопасности и выдели расхождения» → Декомпозиция на 2 параллельных подзапроса.' },
+            { node: 'retriever', ts: '00:00.68', agent: '[HYBRID-RAG]', text: 'Извлечены таблицы лимитов rate-limit из ТЗ (v1.4) и раздел «OAuth2 Token TTL» из регламента ИБ. Контекст очищен от дублей.' },
+            { node: 'synthesizer', ts: '00:01.49', agent: '[SYNTHESIZER]', text: 'Обнаружено 2 несоответствия: время жизни refresh-токена (30д против регламентных 7д) и отсутствие mTLS для внутреннего контура.' },
+            { node: 'critic', ts: '00:01.85', agent: '[CRITIC-GUARD]', text: 'Валидация JSON-схемы отчёта пройдена. Все цитаты пунктов регламента проверены на точное совпадение.' }
+          ]
+        },
+        guard: {
+          metrics: 'Latency: 1.18s · Grounding Score: 0.19 (Blocked) · Hallucination: 0%',
+          steps: [
+            { node: 'router', ts: '00:00.09', agent: '[SUPERVISOR]', text: 'Запрос: «Какой SLA по времени ответа установлен для тарифа Enterprise Platinum?» → Поиск по базе договоров и тарифов.' },
+            { node: 'retriever', ts: '00:00.51', agent: '[HYBRID-RAG]', text: 'В базе найдены тарифы «Start», «Business» и «Enterprise». Максимальный score реранкера для «Enterprise Platinum» = 0.19 (ниже порога 0.42).' },
+            { node: 'synthesizer', ts: '00:00.89', agent: '[SYNTHESIZER]', text: 'Активирована политика Safe Fallback: генерация предположений заблокирована из-за недостаточной релевантности контекста.' },
+            { node: 'critic', ts: '00:01.18', agent: '[CRITIC-GUARD]', text: 'Итог: пользователю возвращён прозрачный ответ об отсутствии тарифа в актуальной базе и предложена ссылка на действующий SLA Enterprise.' }
+          ]
+        }
+      };
+
+      let currentKey = 'incident';
+      let timers = [];
+
+      const logEl = document.getElementById('traceLog');
+      const statusEl = document.getElementById('traceStatus');
+      const metricsEl = document.getElementById('traceMetrics');
+      const runBtn = document.getElementById('runSimBtn');
+      const nodeEls = document.querySelectorAll('.agent-node');
+
+      function resetNodes() {
+        nodeEls.forEach((el) => {
+          el.classList.remove('is-running', 'is-done');
+          el.querySelector('.agent-status').textContent = 'IDLE';
+        });
+      }
+
+      function runSimulation(key) {
+        timers.forEach(clearTimeout);
+        timers = [];
+        resetNodes();
+        logEl.innerHTML = '';
+        statusEl.textContent = 'RUNNING...';
+        metricsEl.textContent = 'Выполнение графа состояний...';
+
+        const scenario = SCENARIOS[key];
+        scenario.steps.forEach((step, idx) => {
+          const t = setTimeout(() => {
+            nodeEls.forEach((el) => {
+              if (el.classList.contains('is-running')) {
+                el.classList.remove('is-running');
+                el.classList.add('is-done');
+                el.querySelector('.agent-status').textContent = 'DONE';
+              }
+            });
+
+            const targetNode = document.querySelector(`.agent-node[data-node="${step.node}"]`);
+            if (targetNode) {
+              targetNode.classList.add('is-running');
+              targetNode.querySelector('.agent-status').textContent = 'ACTIVE';
+            }
+
+            const line = document.createElement('div');
+            line.className = 'trace-line';
+            line.innerHTML = `<span class="ts">${step.ts}</span><span class="tag-agent">${step.agent}</span>${step.text}`;
+            logEl.appendChild(line);
+            logEl.scrollTop = logEl.scrollHeight;
+
+            if (idx === scenario.steps.length - 1) {
+              const finishTimer = setTimeout(() => {
+                if (targetNode) {
+                  targetNode.classList.remove('is-running');
+                  targetNode.classList.add('is-done');
+                  targetNode.querySelector('.agent-status').textContent = 'VERIFIED';
+                }
+                statusEl.textContent = 'COMPLETED';
+                metricsEl.textContent = scenario.metrics;
+              }, 550);
+              timers.push(finishTimer);
+            }
+          }, idx * 750);
+          timers.push(t);
+        });
+      }
+
+      document.querySelectorAll('.scenario-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.scenario-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentKey = btn.dataset.scenario;
+          runSimulation(currentKey);
+        });
+      });
+
+      runBtn.addEventListener('click', () => runSimulation(currentKey));
+      runSimulation(currentKey);
+    })();
+  </script>
+</body>
+</html>
